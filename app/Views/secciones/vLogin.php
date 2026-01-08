@@ -17,8 +17,7 @@
         }  
     }
 </style>
-<link href="<?php echo base_url();?>/assets/css/custom.css" rel="stylesheet" type="text/css"  />
-<div class="auth-fluid">
+
             <!--Auth fluid left content -->
             <div class="auth-fluid-form-box" >
                 <div class="align-items-center d-flex h-100">
@@ -51,7 +50,7 @@
                             </div>
                             
                             <div class="d-grid mb-0 text-center">
-                                <button class="btn btn-primary" type="submit"><i class="mdi mdi-login"></i> Entrar </button>
+                                <button class="btn btn-primary" id="btnLogin" type="submit"> Entrar  </button>
                             </div>
                         </form>
                     </div> <!-- end .card-body -->
@@ -59,17 +58,9 @@
             </div>
             <!-- end auth-fluid-form-box-->
 
-            <!-- Auth fluid right content -->
-            <div class="auth-fluid-right text-left">
-                <div class="auth-user-testimonial">
-                    <img src="<?php echo base_url().'/assets/images/logo2_blanco.png'?>" alt width="183px" height="80px">
-                    <img src="<?= base_url("/assets/images/Logo DGPyD.png")?>" alt  height="60px">
-                    <img src="<?= base_url("/assets/images/DTIC-8.png")?>" alt  height="60px">
-                </div> <!-- end auth-user-testimonial-->
-            </div>
+       
             <!-- end Auth fluid right content -->
-        </div>
-        <!-- end auth-fluid-->
+ >
 
         <script>
             saeg.principal.login();

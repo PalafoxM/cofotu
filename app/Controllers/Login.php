@@ -55,7 +55,8 @@ class Login extends BaseController {
         $contrasenia = $this->request->getPost('contrasenia');
 
         $data = array();
-        $dataDB = array('tabla' => 'seg_usuarios', 'where' => 'usuario ="'.$usuario.'" and contrasenia like "'.md5($contrasenia).'" and visible = 1');  
+        
+        $dataDB = array('tabla' => 'usuario', 'where' => ['usuario' =>$usuario, 'contrasenia' => md5($contrasenia), 'visible' => 1  ]);  
         
         if($usuario && $contrasenia){
             $response = $catalogos->getTabla($dataDB);

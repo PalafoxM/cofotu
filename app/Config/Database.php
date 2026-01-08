@@ -20,16 +20,17 @@ class Database extends Config
      * use if no other is specified.
      */
     public string $defaultGroup = 'default';
-
     /**
      * The default database connection.
      */
     public array $default = [
         'DSN'          => '',
+        //'hostname'     => '172.16.1.220',
         'hostname'     => 'localhost',
         'username'     => 'root',
-        'password'     => 'mario',
-        'database'     => 'turnos2',
+        //'password'     => 'PalafoxMarin1989',
+        'password'     => '',
+        'database'     => '',
         'DBDriver'     => 'MySQLi',
         'DBPrefix'     => '',
         'pConnect'     => false,
@@ -51,12 +52,14 @@ class Database extends Config
      */
     public array $bitacora = [
         'DSN'         => '',
-        'hostname'    => 'localhost',
-        'username'    => 'root',
-        'password'    => 'mario',
-        'database'    => 'bitacora',
+        //'hostname'     => '172.16.1.220',
+        'hostname'     => 'localhost',
+        'username'     => 'root',
+        'password'     => '',
+        //'password'     => 'PalafoxMarin1989',
+        'database'    => '',
         'DBDriver'    => 'MySQLi',
-        'DBPrefix'    => 'db_',  // Needed to ensure we're working correctly with prefixes live. DO NOT REMOVE FOR CI DEVS
+        'DBPrefix'    => '',   // Needed to ensure we're working correctly with prefixes live. DO NOT REMOVE FOR CI DEVS
         'pConnect'    => false,
         'DBDebug'     => true,
         'charset'     => 'utf8',

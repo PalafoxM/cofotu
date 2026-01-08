@@ -42,6 +42,10 @@ saeg.principal = (function () {
                     url: base_url + "index.php/Login/validar_usuario",
                     data: $(this).serialize(),
                     dataType: "html",
+                    beforeSend: function(){
+                        // $('#btnLogin').prop('disabled', true);
+                          $('#btnLogin').prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> Validando...');
+                    },
                     success: function (response) {
                         console.log(response);
                         if(response == 'correcto'){
@@ -52,6 +56,7 @@ saeg.principal = (function () {
                             return false;
                         } 
                     },
+                   
                     error: function (jqXHR, textStatus, errorThrown) {
                         Swal.fire("Error!", textStatus, errorThrown, "error");  
                         console.log('error:' + textStatus, errorThrown);
