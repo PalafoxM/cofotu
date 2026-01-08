@@ -1,2 +1,7 @@
 writable/
 writable/*
+# Evitar subir la configuración de base de datos
+app/Config/Database.php
+
+# Evitar que se suba el .env local
+.env
