@@ -67,6 +67,7 @@ class Login extends BaseController {
                 $session->set('usuario',$response->data[0]->usuario);
                 $session->set('nombre_completo',$response->data[0]->nombre." ".$response->data[0]->primer_apellido." ".$response->data[0]->segundo_apellido);
                 $session->set('id_perfil',$response->data[0]->id_perfil);
+                $session->set('id_sexo',$response->data[0]->id_sexo);
                 die("correcto");
             }else{
                 die("error");
