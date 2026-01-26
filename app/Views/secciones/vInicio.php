@@ -120,6 +120,7 @@
                         <?php foreach ($municipio as $m): ?>
                             <option value="<?= $m->id_municipio ?>"><?= $m->nombre_municipio ?></option>
                         <?php endforeach ?>
+                        <option value="999">Todos</option>
                       </select>
                   </div>
               </div>
