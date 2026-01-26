@@ -32,8 +32,8 @@
                         </div>
 
                         <div class="text-center " id="txtTitulo">
-                        <h2 class="mt-0" style="color: #069">Sistema de Turnos 2.0</h2>
-                        <p class="text-muted mb-4">Ingrese usuario y contraseña</p>
+                        <h2 class="mt-0" style="color: #069">COFITUR</h2>
+                        <p class="text-muted mb-4">INGRESO AL SISTEMA</p>
                         <!-- <span id="tamanioPantalla" style="color:red"></span> -->
 
                         </div>

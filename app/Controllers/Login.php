@@ -12,7 +12,7 @@ class Login extends BaseController {
 
     use ResponseTrait;
     private $defaultData = array(
-        'title' => 'Sitema de Turnos 2.0',
+        'title' => 'Sistema de Cofotur 2.0',
         'layout' => 'plantilla/lytDefault',
         'contentView' => 'vUndefined',
         'stylecss' => '',

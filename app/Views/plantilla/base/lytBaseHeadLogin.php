@@ -6,7 +6,7 @@
         <title><?php echo $title;?></title>
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta content="COFOTUR" name="description" />
-        <meta content="ISAPEG" name="author" />
+        <meta content="SECTURI" name="author" />
         <!-- App favicon -->
         <link rel="shortcut icon" href="<?php echo base_url();?>assets/images/favicon.ico">
 
