@@ -32,7 +32,7 @@
                         </div>
 
                         <div class="text-center " id="txtTitulo">
-                        <h2 class="mt-0" style="color: #069">COFITUR</h2>
+                        <h2 class="mt-0" style="color: #069">COFOTUR</h2>
                         <p class="text-muted mb-4">INGRESO AL SISTEMA</p>
                         <!-- <span id="tamanioPantalla" style="color:red"></span> -->
 

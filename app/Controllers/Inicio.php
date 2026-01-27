@@ -12,7 +12,7 @@ class Inicio extends BaseController {
 
     use ResponseTrait;
     private $defaultData = array(
-        'title' => 'Turnos 2.0',
+        'title' => 'COFOTUR 2.0',
         'layout' => 'plantilla/lytDefault',
         'contentView' => 'vUndefined',
         'stylecss' => '',
