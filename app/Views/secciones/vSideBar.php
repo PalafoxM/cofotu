@@ -5,20 +5,20 @@
         <!-- LOGO -->
         <a href="#" class="logo text-center logo-light mt-2">
             <span class="logo-lg">
-                <img src="<?php echo base_url()?>/assets/images/st4.png" alt="" height="90">
+                <img src="<?php echo base_url()?>/assets/logo-guanajuato.png" alt="" height="90">
             </span>
             <span class="logo-sm">
-                <img src="<?php echo base_url();?>/assets/images/st4.png" alt="" height="48">
+                <img src="<?php echo base_url();?>/assets/logo-guanajuato.png" alt="" height="48">
             </span>
         </a>
 
         <!-- LOGO -->
         <a href="#" class="logo text-center logo-dark">
             <span class="logo-lg">
-                <img src="<?php echo base_url();?>/assets/images/st4.png" alt="" height="16">
+                <img src="<?php echo base_url();?>/assets/logo-guanajuato.png" alt="" height="16">
             </span>
             <span class="logo-sm">
-                <img src="<?php echo base_url();?>/assets/images/st4.png" alt="" height="16">
+                <img src="<?php echo base_url();?>/assets/logo-guanajuato.png" alt="" height="16">
             </span>
         </a>
 
@@ -64,7 +64,7 @@
                 <li class="side-nav-item">
                     <a data-bs-toggle="collapse" href="#turnos" aria-expanded="false" aria-controls="gestion" class="side-nav-link">
                         <i class="dripicons-clock"></i>
-                        <span> Turnos </span>
+                        <span> Apoyos </span>
                         <span class="menu-arrow"></span>
                     </a>
                     <div class="collapse" id="turnos">
@@ -87,7 +87,7 @@
                 <li class="side-nav-item">
                     <a data-bs-toggle="collapse" href="#llamadas" aria-expanded="false" aria-controls="junta" class="side-nav-link">
                         <i class="dripicons-phone"></i>
-                        <span> Llamadas </span>
+                        <span> Seguimiento </span>
                         <span class="menu-arrow"></span>
                     </a>
                     <div class="collapse" id="llamadas">

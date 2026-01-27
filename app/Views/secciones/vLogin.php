@@ -1,13 +1,13 @@
 <style>
    .imagenLogin{
-    max-width:50%;
+    width:100%;
     height: auto;
    
 }
 
    @media only screen and (max-width: 1600px) {
         .imagenLogin img{
-            width:65%;
+            width:100%;
            
         }  
     }
@@ -27,7 +27,7 @@
                         <div class="auth-brand text-center text-lg-start ">
                             
                             <a href="#" class="logo-light text-center imagenLogin ">
-                                <span><img src="<?php echo base_url();?>/assets/images/st4.png" alt="Logo" class="img-fluid"></span>
+                                <span><img src="<?php echo base_url();?>/assets/logo-guanajuato.png" alt="Logo" ></span>
                             </a>
                         </div>
 
