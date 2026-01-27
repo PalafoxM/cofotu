@@ -266,7 +266,7 @@ ini.inicio = (function () {
             if (typeof row === 'string') {
                 row = JSON.parse(row);
             }
-
+            console.log(row);
             $('#formApoyo')[0].reset();
             $('.select2').val(null).trigger('change'); // Clear before setting
 
@@ -280,6 +280,7 @@ ini.inicio = (function () {
             $('#id_session').val(row.id_session).trigger('change');
             $('#id_beneficiario').val(row.id_beneficiario).trigger('change');
             $('#id_proyecto').val(row.id_proyecto).trigger('change');
+            $('#id_concepto').val(row.id_concepto).trigger('change');
 
             // ... (rest of AJAX fetching logic remains)
             // Motivo is now multi-select, fetched below. 
@@ -292,7 +293,7 @@ ini.inicio = (function () {
                 dataType: "json",
                 success: function (response) {
                     if (!response.error) {
-                        $('#id_concepto').val(response.conceptos).trigger('change');
+                        /* $('#id_concepto').val(response.conceptos).trigger('change'); */
                         $('#id_municipio').val(response.municipios).trigger('change');
                         $('#id_motivo').val(response.motivos).trigger('change');
                     } else {
