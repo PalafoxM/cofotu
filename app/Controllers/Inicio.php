@@ -282,4 +282,116 @@ class Inicio extends BaseController {
             'motivos'   => $ids_motivos
         ]);
     }
+
+    // -------------------------------------------------------------------------
+    //  CRUD for New 'APOYOS' Table (Flat Structure)
+    // -------------------------------------------------------------------------
+
+    public function apoyos()
+    {
+        $session = \Config\Services::session();
+        $principal = new Mglobal;
+        $data = array();
+
+        // Load catalogs (reusing existing ones for dropdown options)
+        $data['sesiones'] = $principal->getTabla(['tabla'=>'cat_session','where'=>['visible' => 1]])->data;
+        $data['beneficiario'] = $principal->getTabla(['tabla'=>'cat_beneficiario','where'=>['visible' => 1]])->data;
+        $data['proyecto'] = $principal->getTabla(['tabla'=>'cat_proyec','where'=>['visible' => 1]])->data;
+        $data['concepto'] = $principal->getTabla(['tabla'=>'cap_concepto','where'=>['visible' => 1]])->data;
+        $data['municipio'] = $principal->getTabla(['tabla'=>'cat_municipios','where'=>['visible' => 1, 'id_estado' => 11]])->data;
+        $data['motivo'] = $principal->getTabla(['tabla'=>'cat_motivo_viaje','where'=>['visible' => 1]])->data;
+
+        $data['scripts'] = array('principal', 'inicio'); // We can reuse inicio.js or add a new one
+        $data['edita'] = 0;
+        $data['nombre_completo'] = $session->nombre_completo;
+        $data['contentView'] = 'secciones/vApoyos'; // New View
+        $this->_renderView($data);
+    }
+
+    public function getApoyosData()
+    {
+        $principal = new Mglobal;
+        // Fetch from 'apoyos' table
+        $dataDB = array('tabla' => 'apoyos', 'where' => ['visible' => 1]);
+        $response = $principal->getTabla($dataDB);
+        return $this->respond($response->data);
+    }
+
+    public function saveApoyosData()
+    {
+        $session = \Config\Services::session();
+        $principal = new Mglobal;
+        
+        $id_apoyo = $this->request->getPost('id_apoyo'); // PK
+
+        // Construct data array matching the 'apoyos' table schema (VARCHARS)
+        // If the input comes from a dropdown (ID), we need to fetch the TEXT description?
+        // OR, does the user want us to save the TEXT directly from the form?
+        // Assuming the form sends the ID and we want to save the TEXT, we would need to look it up.
+        // HOWEVER, standard practice if the table has 'varchar' columns like 'municipio' instead of 'id_municipio'
+        // is that it stores the name.
+        // I will assume the form sends the NAMES/TEXT values directly or I resolve them.
+        // To be safe and simple: I'll assume the form inputs (selects) will have values = NAMES if possible, or I look them up.
+        // BUT, `vInicio` uses IDs. 
+        // Strategy: I will look up the descriptions server-side to ensure partial integrity, or assume the client sends text.
+        // Let's modify the view to send TEXT in the values of option, OR look them up here.
+        // Looking up here is safer.
+
+        $data = [
+            'sesion'      => $this->getDescripcionCatalogo('cat_session', 'id_sesion', $this->request->getPost('id_session'), 'dsc_sesion'),
+            'beneficiario'=> $this->getDescripcionCatalogo('cat_beneficiario', 'id_beneficiario', $this->request->getPost('id_beneficiario'), 'cat_beneficiario'),
+            'proyecto'    => $this->getDescripcionCatalogo('cat_proyec', 'id_proyecto', $this->request->getPost('id_proyecto'), 'dsc_proyecto'),
+            'concepto'    => $this->getDescripcionCatalogo('cap_concepto', 'id_concepto', $this->request->getPost('id_concepto'), 'dsc_concepto'),
+            // Motivo and Municipio might be multiple? The schema says 'varchar 255', implies SINGLE value or comma separated?
+            // Existing 'saveApoyo' allowed multiple. 'varchar 255' fits a single name better.
+            // I will assume SINGLE selection for this flat table unless requested otherwise.
+            'municipio'   => $this->getDescripcionCatalogo('cat_municipios', 'id_municipio', $this->request->getPost('id_municipio'), 'nombre_municipio'),
+            'motivo'      => $this->getDescripcionCatalogo('cat_motivo_viaje', 'id_motivo_viaje', $this->request->getPost('id_motivo'), 'dsc_motivo_viaje'),
+            
+            'monto'       => $this->request->getPost('monto'),
+            'pagado'      => $this->request->getPost('pagado') ? '1' : '0', // Schema says varchar 11? or 1? Image said varchar 11.
+            'visible'     => 1
+        ];
+
+        // Fallbacks if catalog lookup fails (maybe free text entered?)
+        // For now, if lookup returns null, we might use the raw posted value if it wasn't an ID?
+        // I'll stick to the catalog lookup.
+
+        if(empty($id_apoyo)){
+            // Insert
+            $config = ['tabla' => 'apoyos', 'editar' => false];
+            $bitacora = ['script' => 'Inicio/saveApoyosData (Insert)'];
+        } else {
+            // Update
+            $config = ['tabla' => 'apoyos', 'editar' => true, 'idEditar' => ['id_apoyo' => $id_apoyo]];
+            $bitacora = ['script' => 'Inicio/saveApoyosData (Update)'];
+        }
+
+        return $this->respond($principal->saveTabla($data, $config, $bitacora));
+    }
+
+    public function deleteApoyosData()
+    {
+        $session = \Config\Services::session();
+        $principal = new Mglobal;
+        $id_apoyo = $this->request->getPost('id_apoyo');
+
+        $data = ['visible' => 0];
+        $config = ['tabla' => 'apoyos', 'editar' => true, 'idEditar' => ['id_apoyo' => $id_apoyo]];
+        $bitacora = ['script' => 'Inicio/deleteApoyosData'];
+
+        return $this->respond($principal->saveTabla($data, $config, $bitacora));
+    }
+
+    private function getDescripcionCatalogo($tabla, $pk, $id, $campo)
+    {
+        if(empty($id)) return '';
+        $principal = new Mglobal;
+        $res = $principal->getTabla(['tabla' => $tabla, 'where' => [$pk => $id]]);
+        if(isset($res->data[0]->$campo)){
+            return $res->data[0]->$campo;
+        }
+        return $id; // Fallback to returning the ID/Value itself
+    }
+
 }

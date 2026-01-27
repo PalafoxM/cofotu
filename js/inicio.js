@@ -238,7 +238,8 @@ ini.inicio = (function () {
 
 
         formatterPagado: function (value, row) {
-            return value == 1 ? '<span class="badge badge-success" style="background-color: green; color: white;">Pagado</span>' : '<span class="badge badge-warning" style="background-color: orange; color: white;">Pendiente</span>';
+            console.log(value);
+            return value == 'SI' ? '<span class="badge badge-success" style="background-color: green; color: white;">Pagado</span>' : '<span class="badge badge-warning" style="background-color: orange; color: white;">Pendiente</span>';
         },
         formatterAcciones: function (value, row) {
             return `
@@ -372,5 +373,197 @@ ini.inicio = (function () {
                 }
             });
         }
-    }
+    };
 })();
+
+// -------------------------------------------------------------------------
+//  New Module for 'APOYOS' (Flat Table)
+// -------------------------------------------------------------------------
+ini.apoyos = {
+    openModal: function () {
+        $('#formApoyos')[0].reset();
+        $('.select2').val(null).trigger('change');
+        $('#id_apoyo').val('');
+        $('#modalApoyosLabel').text('Registro de Apoyo');
+        $('#modalApoyos').modal('show');
+    },
+    submitForm: function (e) {
+        e.preventDefault();
+        let formData = $('#formApoyos').serialize();
+
+        $.ajax({
+            url: base_url + "index.php/Inicio/saveApoyosData",
+            type: "POST",
+            data: formData,
+            dataType: "json",
+            success: function (response) {
+                if (!response.error) {
+                    Swal.fire("Éxito", "Registro guardado correctamente", "success");
+                    $('#modalApoyos').modal('hide');
+                    $('#formApoyos')[0].reset();
+                    $('.select2').val(null).trigger('change');
+                    $('#tableApoyos').bootstrapTable('refresh');
+                } else {
+                    Swal.fire("Error", "No se pudo guardar el registro", "error");
+                }
+            },
+            error: function () {
+                Swal.fire("Error", "Error al procesar la solicitud", "error");
+            }
+        });
+    },
+    formatterPagado: function (value, row) {
+        // Value is '1' or '0' (varchar)
+        return value == '1' ? '<span class="badge badge-success" style="background-color: green; color: white;">Pagado</span>' : '<span class="badge badge-warning" style="background-color: orange; color: white;">Pendiente</span>';
+    },
+    formatterAcciones: function (value, row) {
+        // Escape the row object safely for the onclick
+        let rowString = JSON.stringify(row).replace(/"/g, '&quot;');
+        return `
+                <div class="contenedor">
+                    <button type="button" class="btn btn-warning btn-sm" title="Editar" onclick='ini.apoyos.editApoyo(${rowString})'>
+                        <i class="fa fa-edit"></i>
+                    </button>
+                    <button type="button" class="btn btn-danger btn-sm" title="Eliminar" onclick="ini.apoyos.deleteApoyo(${row.id_apoyo})">
+                        <i class="fa fa-trash"></i>
+                    </button>
+                </div>
+            `;
+    },
+    editApoyo: function (row) {
+        console.log(row);
+        $('#formApoyos')[0].reset();
+        $('.select2').val(null).trigger('change');
+
+        $('#id_apoyo').val(row.id_apoyo);
+        $('#monto').val(row.monto);
+        $('#pagado').prop('checked', row.pagado == '1');
+        $('#modalApoyosLabel').text('Editar Apoyo');
+
+        // --- Match Text to Select Options ---
+        // Helper function to set select by text
+        function setSelectByText(selectId, text) {
+            if (!text) return;
+            let found = false;
+            // Attempt exact match
+            $(selectId + " option").each(function () {
+                if ($(this).text().trim() === text.trim()) {
+                    $(selectId).val($(this).val()).trigger('change');
+                    found = true;
+                    return false; // break
+                }
+            });
+            if (!found) console.warn("Could not match text '" + text + "' in " + selectId);
+        }
+
+        setSelectByText('#id_session', row.sesion);
+        setSelectByText('#id_beneficiario', row.beneficiario);
+        setSelectByText('#id_proyecto', row.proyecto);
+        setSelectByText('#id_concepto', row.concepto);
+        setSelectByText('#id_municipio', row.municipio);
+        setSelectByText('#id_motivo', row.motivo);
+
+        $('#modalApoyos').modal('show');
+    },
+    deleteApoyo: function (id) {
+        Swal.fire({
+            title: '¿Estás seguro?',
+            text: "No podrás revertir esto",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Sí, eliminarlo'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                $.ajax({
+                    url: base_url + "index.php/Inicio/deleteApoyosData",
+                    type: "POST",
+                    data: { id_apoyo: id },
+                    dataType: "json",
+                    success: function (response) {
+                        if (!response.error) {
+                            Swal.fire('Eliminado!', 'El registro ha sido eliminado.', 'success');
+                            $('#tableApoyos').bootstrapTable('refresh');
+                        } else {
+                            Swal.fire('Error!', 'No se pudo eliminar el registro.', 'error');
+                        }
+                    },
+                    error: function () {
+                        Swal.fire('Error!', 'Error de conexión.', 'error');
+                    }
+                });
+            }
+        });
+    }
+};
+
+
+
+// So I should insert my keys into the object literal being returned.
+
+// RE-READING my replacement:
+// My replacement starts with `};` which closes the `return { ... };`.
+// Then I define `ini.apoyos = ...`.
+// This puts `ini.apoyos` OUTSIDE the `ini.inicio` closure?
+// `ini.inicio` is the RESULT of the IIFE.
+// So `ini.inicio` will be the object from the first part.
+// And `ini.apoyos` will be a global (or attached to `ini`) separately?
+// Code check:
+// `var ini = window.ssa || {};`
+// `ini.inicio = (function () { return { ... }; })();`
+// If I put `ini.apoyos = { ... }` AFTER the closure of `ini.inicio`, it works perfectly as a sibling.
+// BUT my current replacement is *Targeting* the end of the file.
+// The file ends with:
+// `    }` (end of return object)
+// `})();` (end of IIFE)
+
+// If I replace `})();` with my code?
+// My replacement uses `ini.apoyos = ...`. This works if `ini` is available in scope.
+// `ini` is global (defined at top).
+// So yes, I can define `ini.apoyos` after the IIFE.
+
+// HOWEVER, the ReplaceFile content I prepared starts with `};` and then `ini.apoyos = ...`.
+// This implies I am breaking out of the `return` statement but handled the IIFE closing?
+// Wait, the original file is:
+// ... methods ...
+//     }  <-- Close of return object
+// })(); <-- Close of IIFE
+
+// My replacement content starts with `    };`.
+// This looks like I'm trying to append to the return object?
+// No, `ini.apoyos` is defined as a separate property on `ini`.
+// So the structure will be:
+// ini.inicio = (function() { return { ... }; })();
+// ini.apoyos = { ... };
+
+// Implementation Detail:
+// I need to make sure I match the context correctly.
+// I want to replace the LAST few lines.
+// File Content:
+// 374:         }
+// 375:     }
+// 376: })();
+
+// Line 375 is `    }` (closing the returned object).
+// Line 376 is `})();` (closing the function and invocation).
+
+// My Replacement needs to:
+// 1. Close the `ini.inicio` object and IIFE.
+// 2. Define `ini.apoyos`.
+
+// So replacement matches `    }` and `})();`?
+// Actually, I can just append `ini.apoyos = ...` at the end of the file?
+// No, `replace_file_content` replaces a block.
+
+// Let's replace:
+// Target:
+//     }
+// })();
+
+// With:
+//     }
+// })();
+// ini.apoyos = { ... };
+
+// That is the safe way.
